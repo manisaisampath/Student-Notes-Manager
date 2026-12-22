@@ -1,6 +1,6 @@
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-from notes import add_note, delete_note, get_notes
+from notes import add_note, delete_note, get_notes, search_notes
 
 
 app = Flask(__name__)
@@ -9,8 +9,10 @@ app.config["SECRET_KEY"] = "student-notes-manager-dev-key"
 
 @app.route("/", methods=["GET"])
 def index():
-    """Show the note form and all saved notes."""
-    return render_template("index.html", notes=get_notes())
+    """Show the note form and saved notes, optionally filtered by search query."""
+    query = request.args.get("q", "").strip()
+    notes = search_notes(query) if query else get_notes()
+    return render_template("index.html", notes=notes, query=query)
 
 
 @app.route("/notes", methods=["POST"])
