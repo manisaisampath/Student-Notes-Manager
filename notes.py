@@ -20,6 +20,18 @@ def get_notes():
     return list(reversed(_notes))
 
 
+def search_notes(query):
+    """Return saved notes matching the query in title or description, newest first."""
+    cleaned = query.strip().lower()
+    if not cleaned:
+        return get_notes()
+    return [
+        note
+        for note in get_notes()
+        if cleaned in note["title"].lower() or cleaned in note["description"].lower()
+    ]
+
+
 def delete_note(note_id):
     """Delete a note by ID and return whether a note was removed."""
     for index, note in enumerate(_notes):
