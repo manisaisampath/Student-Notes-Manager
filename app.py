@@ -1,6 +1,13 @@
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-from notes import add_note, delete_note, get_note, get_notes, update_note
+from notes import (
+    add_note,
+    delete_note,
+    get_note,
+    get_notes,
+    search_notes,
+    update_note,
+)
 
 
 app = Flask(__name__)
@@ -27,21 +34,31 @@ def _validate_note_input(form):
 
     return title, description, None
 
-
 @app.route("/", methods=["GET"])
 def index():
-    """Show the note form and all saved notes."""
+    """Show notes, support searching and editing."""
+    query = request.args.get("q", "").strip()
+
     edit_id = request.args.get("edit", type=int)
     editing_note = None
+
     if edit_id is not None:
         editing_note = get_note(edit_id)
+
         if editing_note is None:
             flash("That note could not be found.", "error")
+
     elif "edit" in request.args and request.args.get("edit", "").strip():
         flash("That note could not be found.", "error")
 
-    return render_template("index.html", notes=get_notes(), editing_note=editing_note)
+    notes = search_notes(query) if query else get_notes()
 
+    return render_template(
+        "index.html",
+        notes=notes,
+        query=query,
+        editing_note=editing_note,
+    )
 
 @app.route("/notes", methods=["POST"])
 def create_note():

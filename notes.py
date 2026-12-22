@@ -29,13 +29,30 @@ def get_note(note_id):
 
 
 def update_note(note_id, title, description):
-    """Update a note's title and description by ID and return whether it was updated."""
+    """Update a note's title and description by ID."""
     note = get_note(note_id)
     if note is None:
         return False
+
     note["title"] = title
     note["description"] = description
     return True
+
+
+def search_notes(query):
+    """Return notes matching the query in title or description."""
+    cleaned = query.strip().lower()
+
+    if not cleaned:
+        return get_notes()
+
+    return [
+        note
+        for note in get_notes()
+        if cleaned in note["title"].lower()
+        or cleaned in note["description"].lower()
+    ]
+
 
 
 def delete_note(note_id):
