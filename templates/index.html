@@ -5,11 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Student Notes Manager</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('student-notes-theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.dataset.theme = savedTheme;
+                }
+            } catch (error) {
+                // The light theme remains available if browser storage is disabled.
+            }
+        })();
+    </script>
 </head>
 <body>
     <main class="container">
         <header class="page-header">
-            <p class="eyebrow">STUDENT NOTES</p>
+            <div class="header-topline">
+                <p class="eyebrow">STUDENT NOTES</p>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">DARK</span>
+                    <span class="theme-label">Dark mode</span>
+                </button>
+            </div>
             <h1>Keep your ideas organized.</h1>
             <p class="subtitle">Create quick notes for classes, projects, and study sessions.</p>
         </header>
@@ -94,5 +112,33 @@
             {% endif %}
         </section>
     </main>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.querySelector('.theme-toggle');
+            const label = toggle.querySelector('.theme-label');
+            const icon = toggle.querySelector('.theme-icon');
+
+            const setTheme = (theme) => {
+                root.dataset.theme = theme;
+                const dark = theme === 'dark';
+                toggle.setAttribute('aria-pressed', String(dark));
+                toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+                label.textContent = dark ? 'Light mode' : 'Dark mode';
+                icon.textContent = dark ? '☀' : '☾';
+            };
+
+            setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+            toggle.addEventListener('click', () => {
+                const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                setTheme(theme);
+                try {
+                    localStorage.setItem('student-notes-theme', theme);
+                } catch (error) {
+                    // Theme switching still works for this page if storage is disabled.
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
