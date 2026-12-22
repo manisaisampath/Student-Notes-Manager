@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Notes Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">STUDENT NOTES</p>
+            <h1>Keep your ideas organized.</h1>
+            <p class="subtitle">Create quick notes for classes, projects, and study sessions.</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages" aria-live="polite">
+                    {% for category, message in messages %}
+                        <p class="message {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="card add-note">
+            <h2>Add a note</h2>
+            <form action="{{ url_for('create_note') }}" method="post">
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" maxlength="120" placeholder="e.g. Biology revision" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="5" maxlength="2000" placeholder="Write your notes here..." required></textarea>
+
+                <button type="submit">Add note</button>
+            </form>
+        </section>
+
+        <section class="notes-section">
+            <div class="section-heading">
+                <h2>Your notes</h2>
+                <span class="note-count">{{ notes|length }} {{ 'note' if notes|length == 1 else 'notes' }}</span>
+            </div>
+
+            {% if notes %}
+                <div class="notes-grid">
+                    {% for note in notes %}
+                        <article class="card note-card">
+                            <div class="note-content">
+                                <h3>{{ note.title }}</h3>
+                                <p>{{ note.description }}</p>
+                            </div>
+                            <form action="{{ url_for('remove_note', note_id=note.id) }}" method="post">
+                                <button class="delete-button" type="submit" aria-label="Delete {{ note.title }}">Delete</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="card empty-state">
+                    <p>No notes yet. Add your first note above.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
