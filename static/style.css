@@ -35,8 +35,18 @@ button:hover { background: var(--primary-dark); }
 .note-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 190px; padding: 20px; }
 .note-card h3 { font-size: 1.1rem; margin-bottom: 10px; overflow-wrap: anywhere; }
 .note-card p { color: var(--muted); line-height: 1.6; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.note-card form { display: block; }
-.delete-button { background: transparent; border: 1px solid #f1c8d0; color: var(--danger); font-size: .88rem; margin-top: 22px; padding: 8px 12px; }
+.note-actions { align-items: center; display: flex; gap: 10px; margin-top: 22px; }
+.note-actions form { display: block; margin: 0; }
+.note-actions button, .button-link { margin-top: 0; }
+.button-link { border-radius: 9px; display: inline-block; font-size: .88rem; font-weight: 700; padding: 8px 12px; text-decoration: none; transition: background .2s ease; }
+.edit-button { background: transparent; border: 1px solid #c7d2fe; color: var(--primary); }
+.edit-button:hover { background: #eef2ff; }
+.cancel-button { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.cancel-button:hover { background: #f3f4f6; }
+.edit-note-form { display: grid; gap: 10px; }
+.edit-note-form .note-actions { margin-top: 8px; }
+.edit-note-form button { font-size: .88rem; padding: 8px 14px; }
+.delete-button { background: transparent; border: 1px solid #f1c8d0; color: var(--danger); font-size: .88rem; padding: 8px 12px; }
 .delete-button:hover { background: #fff1f3; }
 .empty-state { color: var(--muted); padding: 26px; text-align: center; }
 .empty-state p { margin: 0; }

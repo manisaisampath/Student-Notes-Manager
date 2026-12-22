@@ -20,6 +20,24 @@ def get_notes():
     return list(reversed(_notes))
 
 
+def get_note(note_id):
+    """Return a single note by ID, or None if not found."""
+    for note in _notes:
+        if note["id"] == note_id:
+            return note
+    return None
+
+
+def update_note(note_id, title, description):
+    """Update a note's title and description by ID and return whether it was updated."""
+    note = get_note(note_id)
+    if note is None:
+        return False
+    note["title"] = title
+    note["description"] = description
+    return True
+
+
 def delete_note(note_id):
     """Delete a note by ID and return whether a note was removed."""
     for index, note in enumerate(_notes):

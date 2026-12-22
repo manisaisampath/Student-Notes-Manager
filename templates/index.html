@@ -47,13 +47,31 @@
                 <div class="notes-grid">
                     {% for note in notes %}
                         <article class="card note-card">
-                            <div class="note-content">
-                                <h3>{{ note.title }}</h3>
-                                <p>{{ note.description }}</p>
-                            </div>
-                            <form action="{{ url_for('remove_note', note_id=note.id) }}" method="post">
-                                <button class="delete-button" type="submit" aria-label="Delete {{ note.title }}">Delete</button>
-                            </form>
+                            {% if editing_note and editing_note.id == note.id %}
+                                <form class="edit-note-form" action="{{ url_for('edit_note', note_id=note.id) }}" method="post">
+                                    <label for="edit-title-{{ note.id }}">Title</label>
+                                    <input id="edit-title-{{ note.id }}" name="title" type="text" maxlength="120" value="{{ note.title }}" required>
+
+                                    <label for="edit-description-{{ note.id }}">Description</label>
+                                    <textarea id="edit-description-{{ note.id }}" name="description" rows="4" maxlength="2000" required>{{ note.description }}</textarea>
+
+                                    <div class="note-actions">
+                                        <button type="submit">Save</button>
+                                        <a class="button-link cancel-button" href="{{ url_for('index') }}">Cancel</a>
+                                    </div>
+                                </form>
+                            {% else %}
+                                <div class="note-content">
+                                    <h3>{{ note.title }}</h3>
+                                    <p>{{ note.description }}</p>
+                                </div>
+                                <div class="note-actions">
+                                    <a class="button-link edit-button" href="{{ url_for('index', edit=note.id) }}" aria-label="Edit {{ note.title }}">Edit</a>
+                                    <form action="{{ url_for('remove_note', note_id=note.id) }}" method="post">
+                                        <button class="delete-button" type="submit" aria-label="Delete {{ note.title }}">Delete</button>
+                                    </form>
+                                </div>
+                            {% endif %}
                         </article>
                     {% endfor %}
                 </div>
